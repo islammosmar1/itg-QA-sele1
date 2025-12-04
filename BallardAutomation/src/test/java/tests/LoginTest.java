@@ -23,10 +23,9 @@ public class LoginTest {
     }
 
     @Test
-    public void testLogin() {
+    public void testLogin() throws InterruptedException {
 
         driver.get("https://www.demoblaze.com/");
-
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 
         WebElement logo = wait.until(
@@ -53,12 +52,17 @@ public class LoginTest {
                 ExpectedConditions.visibilityOfElementLocated(By.id("loginpassword"))
         );
         passwordField.sendKeys("Islam123");
+        Thread.sleep(3000);
 
         WebElement loginButton = wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.xpath("//button[text()='Log in']")
                 )
         );
+
+
+
+
         loginButton.click();
 
         WebElement welcomeUser = wait.until(
@@ -74,7 +78,6 @@ public class LoginTest {
 
     @AfterMethod
     public void tearDown() {
-        // driver.quit();
+//        driver.quit();
     }
 }
-
